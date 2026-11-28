@@ -63,10 +63,10 @@ export default function dashboard() {
   </div>`);
 
   node.querySelector('#sparkWrap').append(spark);
-  animateCount(node.querySelector('#kIncome'), income);
-  animateCount(node.querySelector('#kSpent'), spent);
-  animateCount(node.querySelector('#kRem'), remaining);
-  animateCount(node.querySelector('#kSav'), savingsRate, v=>v.toFixed(1)+'%');
+  animateCount(node.querySelector('#kIncome'), income, EGP, 950);
+  animateCount(node.querySelector('#kSpent'), spent, EGP, 950);
+  animateCount(node.querySelector('#kRem'), remaining, EGP, 950);
+  animateCount(node.querySelector('#kSav'), savingsRate, v => `${Number(v).toFixed(1)}%`, 950);
 
   const envWrap = node.querySelector('#envOverview');
   st.envelopes.slice(0,8).forEach(e=>{

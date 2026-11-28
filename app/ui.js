@@ -6,11 +6,13 @@ export const mount = (node, selector) => node.querySelector(selector);
 export function animateCount(node, to, formatter=EGP, duration=900) {
   const start = performance.now();
   const from = 0;
+  const target = Number(to || 0);
   function tick(now) {
-    const p = Math.min(1, (now-start)/duration);
-    const e = 1 - Math.pow(1-p, 3);
-    node.textContent = formatter(from + (to-from)*e);
-    if (p<1) requestAnimationFrame(tick);
+    const p = Math.min(1, (now - start) / duration);
+    const e = 1 - Math.pow(1 - p, 3);
+    const val = p >= 1 ? target : from + (target - from) * e;
+    node.textContent = formatter(val);
+    if (p < 1) requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
 }
