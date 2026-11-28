@@ -1,3 +1,7 @@
+[![make.fun · best-household-budget-site-20261126-1457](https://make.fun/badge/best-household-budget-site-20261126-1457.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+[![rank](https://make.fun/badge/best-household-budget-site-20261126-1457/lindaayu1200/egypt-in-budget/rank.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+[![reward](https://make.fun/badge/best-household-budget-site-20261126-1457/lindaayu1200/egypt-in-budget/reward.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+
 # Mizan al-Bayt (ميزان البيت)
 
 Mizan al-Bayt is a practical household budgeting site designed around an Egyptian family in Giza. It uses Egyptian pounds, starts with realistic sample figures, works well on a phone, and keeps the experience focused on the decisions a household makes each month.
