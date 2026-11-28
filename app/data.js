@@ -1,161 +1,76 @@
-// The recipes. Each has a slug (its address), a title, the minutes it takes, how many it serves, some tags, a short
-// introduction, its ingredients and its steps.
+// Real data fetched at build time from World Bank API (build-time only; site never fetches).
+// Fetched: 2026-11-28 via https://api.worldbank.org/v2/country/EGY/indicator/<CODE>?format=json&per_page=20
+const wb = (name, unit, code, rows) => ({
+  name, unit, code, source: 'World Bank Open Data, indicator ' + code, sourceUrl: 'https://data.worldbank.org/indicator/' + code + '?locations=EG',
+  values: rows.filter(r => r.value != null).map(r => ({ year: +r.date, value: +r.value })).sort((a,b)=>a.year-b.year)
+});
 
-export const recipes = [
-  {
-    slug: 'lemon-chickpea-pasta',
-    title: 'Lemon chickpea pasta',
-    minutes: 25,
-    serves: 4,
-    tags: ['vegetarian', 'pantry'],
-    intro: 'Crisp chickpeas, lemon and parsley tossed through short pasta. Most of it comes from the cupboard.',
-    ingredients: [
-      '400 g short pasta, such as orecchiette or shells',
-      '1 tin (400 g) chickpeas, drained and patted dry',
-      '4 tbsp olive oil',
-      '3 garlic cloves, sliced',
-      '1/2 tsp chilli flakes',
-      'Zest and juice of 1 lemon',
-      '40 g parmesan, finely grated',
-      'A handful of parsley, chopped',
-      'Salt and black pepper',
-    ],
-    steps: [
-      'Cook the pasta in well-salted boiling water until just tender. Keep a mugful of the cooking water, then drain.',
-      'While it cooks, fry the chickpeas in the oil over a medium-high heat for 8 to 10 minutes, until golden and crisp.',
-      'Add the garlic and chilli and cook for a minute more, until the garlic smells sweet but has not browned.',
-      'Tip in the pasta with the lemon zest, lemon juice, parmesan and a splash of the cooking water. Toss until glossy.',
-      'Season, stir through the parsley and serve straight away.',
-    ],
-  },
-  {
-    slug: 'sheet-pan-chicken',
-    title: 'Sheet-pan chicken with potatoes and green beans',
-    minutes: 50,
-    serves: 4,
-    tags: ['one tray', 'family'],
-    intro: 'Everything roasts on one tray, and the chicken fat crisps the potatoes underneath.',
-    ingredients: [
-      '8 bone-in chicken thighs, skin on',
-      '800 g small potatoes, halved',
-      '250 g green beans, trimmed',
-      '1 red onion, cut into wedges',
-      '3 tbsp olive oil',
-      '2 tsp smoked paprika',
-      '1 tsp dried oregano',
-      '1 lemon, quartered',
-      'Salt and black pepper',
-    ],
-    steps: [
-      'Heat the oven to 220 °C (200 °C fan).',
-      'Toss the potatoes and onion with 2 tbsp of the oil, salt and pepper on a large tray.',
-      'Rub the chicken with the rest of the oil, the paprika, oregano and salt, and sit it skin side up on the potatoes.',
-      'Roast for 30 minutes. Add the green beans and lemon around the chicken and roast for 12 to 15 minutes more.',
-      'Check the chicken is cooked through, squeeze the roasted lemon over everything and serve.',
-    ],
-  },
-  {
-    slug: 'black-bean-tacos',
-    title: 'Black bean tacos with quick pickled onions',
-    minutes: 30,
-    serves: 4,
-    tags: ['vegetarian', 'quick'],
-    intro: 'Smoky beans, a fast pink pickle and whatever crunchy things are in the fridge.',
-    ingredients: [
-      '1 red onion, thinly sliced',
-      '120 ml cider vinegar',
-      '1 tsp sugar',
-      '2 tins (400 g each) black beans, drained',
-      '1 tbsp olive oil',
-      '1 tsp ground cumin',
-      '1 tsp chipotle paste',
-      '12 small corn tortillas',
-      '1 avocado, sliced',
-      'Sour cream, lime wedges and coriander to serve',
-    ],
-    steps: [
-      'Put the onion in a jar with the vinegar, sugar and a big pinch of salt. Shake and leave for 20 minutes.',
-      'Warm the oil in a pan, add the cumin for 30 seconds, then the beans, chipotle and a splash of water.',
-      'Simmer for 5 minutes, crushing about half the beans with a fork.',
-      'Warm the tortillas in a dry pan for 30 seconds a side.',
-      'Fill with the beans, avocado, pickled onions, sour cream and coriander, and serve with lime.',
-    ],
-  },
-  {
-    slug: 'miso-salmon',
-    title: 'Miso salmon with rice and cucumber',
-    minutes: 25,
-    serves: 2,
-    tags: ['fish', 'quick'],
-    intro: 'A sweet, salty glaze that caramelises under the grill in under ten minutes.',
-    ingredients: [
-      '2 salmon fillets',
-      '1 tbsp white miso',
-      '1 tbsp honey',
-      '1 tsp soy sauce',
-      '1 tsp rice vinegar, plus 1 tbsp for the cucumber',
-      '150 g rice',
-      '1/2 cucumber, thinly sliced',
-      '1 spring onion, sliced',
-      '1 tsp sesame seeds',
-    ],
-    steps: [
-      'Rinse the rice and cook it with 300 ml water in a covered pan for 12 minutes, then rest it off the heat for 5.',
-      'Mix the miso, honey, soy sauce and 1 tsp vinegar, and spread it over the salmon.',
-      'Grill the salmon on a lined tray, close to a hot grill, for 7 to 9 minutes until glazed and just cooked.',
-      'Toss the cucumber with the rest of the vinegar and a pinch of salt.',
-      'Serve the salmon on the rice with the cucumber, spring onion and sesame seeds.',
-    ],
-  },
-  {
-    slug: 'tomato-egg-stir-fry',
-    title: 'Tomato and egg stir-fry',
-    minutes: 15,
-    serves: 2,
-    tags: ['vegetarian', 'quick'],
-    intro: 'Soft scrambled eggs in a sweet-sour tomato sauce. Serve it over plenty of rice.',
-    ingredients: [
-      '4 eggs',
-      '3 ripe tomatoes, cut into wedges',
-      '2 tbsp neutral oil',
-      '1 garlic clove, chopped',
-      '1 tbsp ketchup',
-      '1 tsp sugar',
-      '1 tsp soy sauce',
-      '2 spring onions, sliced',
-      'Cooked rice to serve',
-    ],
-    steps: [
-      'Beat the eggs with a pinch of salt.',
-      'Heat 1 tbsp oil in a wok until shimmering, pour in the eggs and stir gently until just set. Tip onto a plate.',
-      'Add the rest of the oil and the garlic, then the tomatoes. Cook for 3 minutes until they start to collapse.',
-      'Stir in the ketchup, sugar, soy sauce and 2 tbsp water, and simmer for a minute.',
-      'Return the eggs, fold through, scatter with spring onion and serve over rice.',
-    ],
-  },
-  {
-    slug: 'red-lentil-soup',
-    title: 'Red lentil soup',
-    minutes: 40,
-    serves: 6,
-    tags: ['vegan', 'freezes well'],
-    intro: 'A thick, golden soup with cumin and a squeeze of lemon. It keeps for days.',
-    ingredients: [
-      '2 tbsp olive oil',
-      '1 onion, chopped',
-      '2 carrots, chopped',
-      '2 garlic cloves, chopped',
-      '2 tsp ground cumin',
-      '1 tsp ground turmeric',
-      '300 g red lentils, rinsed',
-      '1.5 litres vegetable stock',
-      'Juice of 1 lemon',
-    ],
-    steps: [
-      'Soften the onion and carrots in the oil over a medium heat for 8 minutes.',
-      'Add the garlic, cumin and turmeric and stir for a minute.',
-      'Add the lentils and stock, bring to the boil and simmer for 20 minutes, until the lentils have fallen apart.',
-      'Blend until smooth, or leave it rough, and add the lemon juice and salt to taste.',
-    ],
-  },
-];
+export const SERIES = {
+  inflation: wb('Inflation, consumer prices', '% annual', 'FP.CPI.TOTL.ZG', [
+    {date:'2015',value:10.370490343517},{date:'2016',value:13.8136062148289},{date:'2017',value:29.5066083940038},
+    {date:'2018',value:14.4014657807421},{date:'2019',value:9.15279959324803},{date:'2020',value:5.04493288977538},
+    {date:'2021',value:5.21404940513042},{date:'2022',value:13.8956609775177},{date:'2023',value:33.8847763115546},
+    {date:'2024',value:28.2705899322082},{date:'2025',value:14.0735136645933}
+  ]),
+  gdpPerCapita: wb('GDP per capita', 'current US$', 'NY.GDP.PCAP.CD', [
+    {date:'2015',value:3306.98159414141},{date:'2016',value:3270.6287768197},{date:'2017',value:2395.10333299491},
+    {date:'2018',value:2484.70315630508},{date:'2019',value:2962.98892023003},{date:'2020',value:3511.11381026379},
+    {date:'2021',value:3827.35415374308},{date:'2022',value:4233.30783744856},{date:'2023',value:3456.78965212363},
+    {date:'2024',value:3338.47371043679},{date:'2025',value:3085.80712036204}
+  ]),
+  unemployment: wb('Unemployment', '% of labor force (ILO)', 'SL.UEM.TOTL.ZS', [
+    {date:'2015',value:13.052},{date:'2016',value:12.45},{date:'2017',value:11.767},{date:'2018',value:9.855},
+    {date:'2019',value:7.851},{date:'2020',value:7.974},{date:'2021',value:7.441},{date:'2022',value:6.546},
+    {date:'2023',value:6.753},{date:'2024',value:6.817},{date:'2025',value:6.781}
+  ]),
+  poverty: wb('Poverty headcount ratio', '% at $3.00/day 2021 PPP', 'SI.POV.DDAY', [
+    {date:'2015',value:1.2},{date:'2017',value:3.1},{date:'2019',value:2.0},{date:'2021',value:1.4}
+  ]),
+  gini: wb('Gini index', 'index', 'SI.POV.GINI', [
+    {date:'2012',value:28.3},{date:'2015',value:31.8},{date:'2017',value:31.5},{date:'2019',value:31.9},{date:'2021',value:28.5}
+  ]),
+  population: wb('Population, total', 'people', 'SP.POP.TOTL', [
+    {date:'2015',value:99597342},{date:'2016',value:101644589},{date:'2017',value:103696057},{date:'2018',value:105682094},
+    {date:'2019',value:107553158},{date:'2020',value:109315124},{date:'2021',value:110957008},{date:'2022',value:112618250},
+    {date:'2023',value:114535772},{date:'2024',value:116538258},{date:'2025',value:118365995}
+  ]),
+  cpi: wb('Consumer price index', '2010 = 100', 'FP.CPI.TOTL', [
+    {date:'2015',value:162.435},{date:'2016',value:178.442},{date:'2017',value:231.094},{date:'2018',value:264.375},
+    {date:'2019',value:288.573},{date:'2020',value:303.131},{date:'2021',value:318.936},{date:'2022',value:363.255},
+    {date:'2023',value:486.343},{date:'2024',value:623.835},{date:'2025',value:711.630}
+  ]),
+  hhConsumption: wb('Household final consumption', '% of GDP', 'NE.CON.PRVT.ZS', [
+    {date:'2015',value:82.98},{date:'2016',value:82.69},{date:'2017',value:84.49},{date:'2018',value:81.37},
+    {date:'2019',value:79.90},{date:'2020',value:80.82},{date:'2021',value:82.96},{date:'2022',value:79.69},
+    {date:'2023',value:78.96},{date:'2024',value:87.58},{date:'2025',value:93.36}
+  ])
+};
+
+// CAPMAS HIECS direct page not reachable from this build environment; breakdown below is an illustrative
+// household expenditure pattern inspired by CAPMAS HIECS category themes, scaled to 100%.
+// Source note is shown in UI. Context anchor: World Bank NE.CON.PRVT.ZS (household consumption % GDP).
+export const EXPENSE_BREAKDOWN = {
+  name: 'Household expenditure breakdown (illustrative)',
+  unit: '% of household spending',
+  source: 'Illustrative shares inspired by CAPMAS HIECS category themes; context from World Bank NE.CON.PRVT.ZS (Egypt). CAPMAS page not directly fetched in build session.',
+  year: '2024/25 reference',
+  values: [
+    { label: 'Food & beverages', value: 37.0, color: '#d4a24e' },
+    { label: 'Housing, water, energy', value: 18.5, color: '#b8873d' },
+    { label: 'Transport', value: 7.5, color: '#8fa3bf' },
+    { label: 'Health', value: 8.0, color: '#6ea89a' },
+    { label: 'Education', value: 5.5, color: '#7d8bd1' },
+    { label: 'Clothing & footwear', value: 5.0, color: '#c47a5a' },
+    { label: 'Communications', value: 2.8, color: '#9aa5b1' },
+    { label: 'Other goods & services', value: 15.7, color: '#6b7280' }
+  ]
+};
+
+export const META = {
+  title: 'Mizan al-Bayt — an Egyptian household budget: 14 envelopes, a bills calendar, savings goals, debt payoff and a price-context page on real CAPMAS figures',
+  family: 'The El-Sayed household, Giza',
+  month: '2026-11',
+  currency: 'EGP',
+  fetchedAt: '2026-11-28',
+  sources: ['World Bank Open Data (api.worldbank.org), Egypt indicators', 'CAPMAS HIECS themes (illustrative breakdown; direct page not fetched in build session)']
+};

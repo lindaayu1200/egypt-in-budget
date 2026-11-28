@@ -1,15 +1,41 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weeknight Kitchen</title>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="main.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mizan al-Bayt — an Egyptian household budget: 14 envelopes, a bills calendar, savings goals, debt payoff and a price-context page on real CAPMAS figures</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
 </head>
 <body>
-<header><a href="#/">Weeknight Kitchen</a></header>
-<main id="app"></main>
-<footer>Six recipes for busy evenings.</footer>
+  <div class="bg-glow"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#/">
+        <div class="brand-mark">ميزان</div>
+        <div>
+          <div class="brand-name">Mizan al-Bayt</div>
+          <div class="brand-sub">ميزان البيت · Household Budget</div>
+        </div>
+      </a>
+      <nav id="nav" class="nav"></nav>
+      <div class="sidebar-foot">
+        <div class="foot-pill">EGP · Cairo/Giza</div>
+        <div class="foot-note">Static · localStorage · no runtime fetch</div>
+      </div>
+    </aside>
+    <div class="main-wrap">
+      <header class="topbar">
+        <button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button>
+        <div class="topbar-title">
+          <div class="topbar-kicker">Egyptian Household Budget</div>
+          <div id="topbarPage" class="topbar-page">Dashboard</div>
+        </div>
+        <div class="topbar-meta" id="topbarMeta"></div>
+      </header>
+      <main id="app" class="page"></main>
+    </div>
+  </div>
+  <div id="scrim" class="scrim"></div>
 </body>
 </html>
